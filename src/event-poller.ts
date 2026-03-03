@@ -15,6 +15,7 @@ export class EventPoller {
   private server: rpc.Server;
   private marketContractId: string;
   private lastLedger: number = 0;
+  private seenEventIds: Set<string> = new Set();
 
   constructor(rpcUrl: string, marketContractId: string) {
     this.server = new rpc.Server(rpcUrl);
@@ -56,6 +57,10 @@ export class EventPoller {
 
         if (response.events && response.events.length > 0) {
           for (const rawEvent of response.events) {
+            // Skip already-seen events
+            if (this.seenEventIds.has(rawEvent.id)) continue;
+            this.seenEventIds.add(rawEvent.id);
+
             const parsed = parseEvent(rawEvent, eventType);
             if (parsed) {
               events.push(parsed);

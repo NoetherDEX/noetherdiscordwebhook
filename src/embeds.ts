@@ -23,7 +23,7 @@ const Colors = {
 function buildOpenedEmbed(event: PositionOpenedEvent): DiscordEmbed {
   const color = event.direction === 'Long' ? Colors.GREEN : Colors.RED;
   const directionEmoji = event.direction === 'Long' ? '\u{1F7E2}' : '\u{1F534}';
-  const leverageNum = Number(event.leverage) / 1e7;
+  const leverageNum = Number(event.leverage);
 
   return {
     title: `${directionEmoji} Position Opened — ${event.asset}`,
